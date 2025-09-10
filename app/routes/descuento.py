@@ -32,3 +32,18 @@ def nuevo_descuento():
 def listar_descuentos():
     descuentos = Descuento.query.all()
     return render_template('index.html', descuentos=descuentos)
+
+#Editar
+@descuento_bp.route('/editar/<int:id>', methods=['GET', 'POST'])
+def editar_descuento(id):
+    descuento = Descuento.query.get_or_404(id)
+    categorias = Categoria.query.all()
+    if request.method == 'POST':
+        descuento.nombre_producto = request.form['nombre_producto']
+        descuento.descripcion = request.form['descripcion']
+        descuento.precio_original = float(request.form['precio_original'])
+        descuento.precio_descuento = float(request.form['precio_descuento'])
+        descuento.categoria_id = request.form.get('categoria_id') or None
+        db.session.commit()
+        return redirect(url_for('descuentos.listar_descuentos'))
+    return render_template('form.html', descuento=descuento, categorias=categorias)
