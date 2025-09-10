@@ -47,3 +47,11 @@ def editar_descuento(id):
         db.session.commit()
         return redirect(url_for('descuentos.listar_descuentos'))
     return render_template('form.html', descuento=descuento, categorias=categorias)
+
+#Eliminar
+@descuento_bp.route('/eliminar/<int:id>')
+def eliminar_descuento(id):
+    descuento = Descuento.query.get_or_404(id)
+    db.session.delete(descuento)
+    db.session.commit()
+    return redirect(url_for('descuentos.listar_descuentos'))
