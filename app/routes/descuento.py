@@ -26,3 +26,9 @@ def nuevo_descuento():
         db.session.commit()
         return redirect(url_for('descuentos.listar_descuentos'))
     return render_template('form.html', categorias=categorias)
+
+#Mostrar
+@descuento_bp.route('/')
+def listar_descuentos():
+    descuentos = Descuento.query.all()
+    return render_template('index.html', descuentos=descuentos)
